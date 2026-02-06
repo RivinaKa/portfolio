@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rivinaka Dulneth | Cybersecurity Portfolio</title>
+  <meta name="description" content="Computer Security Undergraduate | Cybersecurity Intern | Web Developer | Founder – RD Creations" />
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root{
+      --bg:#070707;
+      --card:#0f0f0f;
+      --text:#f2f2f2;
+      --muted:#bcbcbc;
+      --line:rgba(255,255,255,.10);
+      --glow:#00ffcc;
+      --glow2:#00ffa3;
+      --max:1120px;
+      --r:18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    a:hover{opacity:.95}
+
+    /* Background: cyber grid + vignette */
+    .bg-grid{
+      position:fixed; inset:0; z-index:-3;
+      background:
+        linear-gradient(to right, rgba(0,255,204,.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,255,204,.08) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity:.18;
+      transform: translateZ(0);
+    }
+    .bg-vignette{
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(800px 500px at 70% 10%, rgba(0,255,204,.12), transparent 55%),
+        radial-gradient(700px 450px at 20% 20%, rgba(0,255,163,.10), transparent 60%),
+        radial-gradient(900px 700px at 50% 70%, rgba(255,255,255,.06), transparent 65%),
+        radial-gradient(1200px 900px at 50% 50%, rgba(0,0,0,.1), rgba(0,0,0,.9));
+    }
+
+    /* Matrix Canvas */
+    canvas#matrix{
+      position:fixed; inset:0;
+      width:100%; height:100%;
+      z-index:-4;
+      opacity:.22;
+    }
+
+    /* Layout */
+    .wrap{max-width:var(--max); margin:0 auto; padding:18px 18px 70px}
+    .nav{
+      position:sticky; top:0; z-index:50;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      backdrop-filter: blur(10px);
+      background: rgba(7,7,7,.65);
+      border-bottom:1px solid rgba(255,255,255,.08);
+      padding:14px 18px;
+      margin:0 -18px 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800; letter-spacing:.3px;
+    }
+    .brand .pulse{
+      width:11px; height:11px; border-radius:999px;
+      background:var(--glow);
+      box-shadow: 0 0 12px rgba(0,255,204,.8), 0 0 26px rgba(0,255,204,.35);
+      animation:pulse 2s infinite ease-in-out;
+    }
+    @keyframes pulse{
+      0%,100%{transform:scale(1); opacity:1}
+      50%{transform:scale(1.25); opacity:.75}
+    }
+
+    .navlinks{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{
+      font-size:14px;
+      color:var(--muted);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid transparent;
+      transition:.25s;
+    }
+    .navlinks a:hover{
+      color:var(--text);
+      border-color:rgba(0,255,204,.30);
+      box-shadow: 0 0 0 3px rgba(0,255,204,.06);
+    }
+
+    /* Hero */
+    .hero{
+      position:relative;
+      min-height: 82vh;
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+      align-items:stretch;
+      margin-top:14px;
+    }
+    @media (max-width: 920px){
+      .hero{grid-template-columns:1fr; min-height:auto}
+    }
+    .hero-bg{
+      position:absolute; inset:0;
+      border-radius:24px;
+      overflow:hidden;
+      z-index:-1;
+      border:1px solid rgba(255,255,255,.08);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)),
+        url("https://images.unsplash.com/photo-1510511459019-5dda7724fd87?q=80&w=2070&auto=format&fit=crop")
+        center/cover no-repeat;
+    }
+    .hero-bg:after{
+      content:"";
+      position:absolute; inset:0;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.72) 55%, rgba(0,0,0,.86) 100%),
+        radial-gradient(900px 600px at 70% 10%, rgba(0,255,204,.18), transparent 55%),
+        radial-gradient(700px 450px at 20% 60%, rgba(0,255,163,.12), transparent 55%);
+    }
+
+    .card{
+      position:relative;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.02) 100%);
+      padding:22px;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 300px at 20% 0%, rgba(0,255,204,.12), transparent 60%);
+      opacity:.8;
+      pointer-events:none;
+    }
+    .kicker{color:var(--muted); font-size:14px}
+    h1{
+      margin:10px 0 8px;
+      font-size:48px; line-height:1.1;
+      text-shadow:0 0 18px rgba(0,255,204,.20);
+    }
+    @media (max-width:520px){h1{font-size:38px}}
+    .typing{
+      margin:0;
+      font-size:16px;
+      color:var(--glow);
+      min-height:22px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      color:var(--muted);
+      margin:12px 0 0;
+      max-width:60ch;
+    }
+
+    .badges{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
+    .badge{
+      font-size:13px;
+      color:var(--text);
+      padding:8px 10px;
+      border-radius:999px;
+      border:1px solid rgba(0,255,204,.22);
+      background: rgba(0,255,204,.05);
+      box-shadow: 0 0 0 3px rgba(0,255,204,.04);
+    }
+
+    .cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+      font-weight:700; font-size:14px;
+      transition:.22s;
+      will-change: transform;
+    }
+    .btn.primary{
+      border-color: rgba(0,255,204,.55);
+      background: rgba(0,255,204,.10);
+      box-shadow: 0 0 16px rgba(0,255,204,.12);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn i{color:var(--glow)}
+    .btn.primary i{color:var(--glow)}
+
+    /* Hero Right mini terminal */
+    .terminal{
+      background: rgba(0,0,0,.35);
+      border:1px solid rgba(0,255,204,.22);
+      box-shadow: 0 0 20px rgba(0,255,204,.08);
+      backdrop-filter: blur(6px);
+    }
+    .term-top{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .dots{display:flex; gap:7px; align-items:center}
+    .dots span{
+      width:10px; height:10px; border-radius:999px;
+      background: rgba(255,255,255,.18);
+    }
+    .term-body{
+      padding:14px 14px 18px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:13px;
+      color:#d7fff4;
+    }
+    .term-line{margin:0 0 8px}
+    .prompt{color:var(--glow)}
+    .cmd{color:#ffffff}
+    .out{color:#a7a7a7}
+    .blink{
+      display:inline-block;
+      width:8px;
+      height:14px;
+      background: var(--glow);
+      margin-left:4px;
+      animation: blink .9s infinite;
+      vertical-align:middle;
+    }
+    @keyframes blink{ 0%,49%{opacity:1} 50%,100%{opacity:0} }
+
+    /* Sections */
+    section{margin-top:26px}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:12px;
+    }
+    .section-title h2{margin:0; font-size:22px}
+    .section-title span{color:var(--muted); font-size:14px}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 980px){.grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 640px){.grid{grid-template-columns:1fr}}
+
+    .mini{
+      padding:18px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+      transition:.22s;
+      position:relative;
+      overflow:hidden;
+    }
+    .mini:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(450px 250px at 20% 0%, rgba(0,255,204,.12), transparent 60%);
+      opacity:.75;
+      pointer-events:none;
+    }
+    .mini:hover{
+      transform: translateY(-4px);
+      border-color: rgba(0,255,204,.25);
+      box-shadow: 0 0 0 3px rgba(0,255,204,.06);
+    }
+    .mini h3{margin:0 0 6px; font-size:16px}
+    .mini p{margin:0; color:var(--muted); font-size:14px}
+    .mini i{
+      color:var(--glow);
+      font-size:22px;
+      margin-bottom:10px;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-7px)}
+    }
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px}
+    .chip{
+      font-size:12px;
+      color:var(--muted);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.02);
+      padding:6px 8px;
+      border-radius:999px;
+    }
+    .proj a.link{
+      display:inline-block;
+      margin-top:10px;
+      color:var(--glow);
+      font-weight:700;
+      font-size:13px;
+    }
+    .proj a.link:hover{text-decoration:underline}
+
+    /* Timeline */
+    .timeline{display:grid; gap:12px}
+    .titem{
+      display:flex; gap:12px;
+      padding:16px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(255,255,255,.02);
+    }
+    .ticon{
+      width:42px; height:42px;
+      border-radius:14px;
+      border:1px solid rgba(0,255,204,.22);
+      background: rgba(0,255,204,.06);
+      display:grid; place-items:center;
+      flex:0 0 42px;
+      box-shadow: 0 0 0 3px rgba(0,255,204,.04);
+    }
+    .ticon i{color:var(--glow)}
+    .tcontent h4{margin:0}
+    .tcontent p{margin:4px 0 0; color:var(--muted); font-size:14px}
+
+    footer{
+      margin-top:34px;
+      padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:13px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+
+    /* Reveal on scroll */
+    .reveal{opacity:0; transform: translateY(18px); transition: .7s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Small helper */
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+
+<body>
+  <!-- Cyber backgrounds -->
+  <canvas id="matrix"></canvas>
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+
+  <div class="wrap">
+    <!-- NAV -->
+    <div class="nav">
+      <div class="brand">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>Rivinaka Dulneth</span>
+      </div>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="card reveal">
+        <div class="kicker"><i class="fa-solid fa-shield-halved" style="color:var(--glow)"></i> Final Year Computer Security Student</div>
+        <h1>Cybersecurity Intern</h1>
+        <p class="typing mono" id="typing"></p>
+
+        <p class="sub">
+          BSc (Hons) Computer Security at NSBM (University of Plymouth affiliate).
+          Interested in cybersecurity operations, vulnerability assessment, and secure system development.
+        </p>
+
+        <div class="badges">
+          <div class="badge"><i class="fa-solid fa-lock"></i> Security Fundamentals</div>
+          <div class="badge"><i class="fa-solid fa-network-wired"></i> Networking</div>
+          <div class="badge"><i class="fa-brands fa-linux"></i> Kali Linux</div>
+          <div class="badge"><i class="fa-brands fa-github"></i> Git/GitHub</div>
+          <div class="badge"><i class="fa-solid fa-code"></i> Web Development</div>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="#contact"><i class="fa-solid fa-paper-plane"></i> Contact</a>
+          <a class="btn" href="https://www.linkedin.com/in/rivinaka-dulneth-73a868258/" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/RivinaKa" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="card terminal reveal">
+        <div class="term-top">
+          <div class="dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="mono">secure-shell • portfolio</div>
+        </div>
+        <div class="term-body">
+          <p class="term-line"><span class="prompt">rivinaka@lab</span>:<span class="cmd">~</span>$ whoami</p>
+          <p class="term-line out">Computer Security Undergraduate • Cybersecurity Intern Aspirant</p>
+          <p class="term-line"><span class="prompt">rivinaka@lab</span>:<span class="cmd">~</span>$ interests</p>
+          <p class="term-line out">AppSec • Vulnerability Assessment • Secure Development • Linux</p>
+          <p class="term-line"><span class="prompt">rivinaka@lab</span>:<span class="cmd">~</span>$ status</p>
+          <p class="term-line out">Open to internship opportunities<span class="blink" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="reveal">
+      <div class="section-title">
+        <h2>About</h2>
+        <span>who I am</span>
+      </div>
+      <div class="card">
+        <p style="margin:0; color:var(--muted)">
+          I am a final-year <strong style="color:var(--text)">Computer Security</strong> undergraduate at NSBM (University of Plymouth affiliate).
+          I enjoy learning how vulnerabilities happen and how to secure applications and systems.
+          Alongside cybersecurity studies, I build web projects and run <strong style="color:var(--text)">RD Creations</strong> (Graphic Design • Web Development • Digital Marketing).
+          I’m currently looking for a <strong style="color:var(--glow)">Cybersecurity Internship</strong> to gain hands-on experience and contribute to real-world security improvements.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="reveal">
+      <div class="section-title">
+        <h2>Skills</h2>
+        <span>what I work with</span>
+      </div>
+
+      <div class="grid">
+        <div class="mini">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Cybersecurity</h3>
+          <p>Security fundamentals, vulnerability awareness, secure coding basics.</p>
+          <div class="chips">
+            <span class="chip">Security Basics</span>
+            <span class="chip">AppSec Awareness</span>
+            <span class="chip">Threat Thinking</span>
+          </div>
+        </div>
+
+        <div class="mini">
+          <i class="fa-solid fa-network-wired"></i>
+          <h3>Systems & Networking</h3>
+          <p>Networking basics, Linux, Kali Linux, virtual lab environments.</p>
+          <div class="chips">
+            <span class="chip">Networking</span>
+            <span class="chip">Linux</span>
+            <span class="chip">Kali</span>
+            <span class="chip">VMware/VirtualBox</span>
+          </div>
+        </div>
+
+        <div class="mini">
+          <i class="fa-solid fa-code"></i>
+          <h3>Development</h3>
+          <p>HTML, CSS, JavaScript, Python, C#, C++, JAVA WordPress, Git/GitHub.</p>
+          <div class="chips">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">WordPress</span>
+            <span class="chip">GitHub</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px;">
+        <div class="kicker">AI Tools (research, documentation & code assistance)</div>
+        <div class="chips" style="margin-top:10px;">
+          <span class="chip">ChatGPT</span>
+          <span class="chip">Google Gemini</span>
+          <span class="chip">Claude</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="section-title">
+        <h2>Projects</h2>
+        <span>selected work</span>
+      </div>
+
+      <div class="grid">
+        <div class="mini proj">
+          <i class="fa-solid fa-utensils"></i>
+          <h3>Restaurant Website</h3>
+          <p>Responsive website with modern UI using HTML, CSS, and JavaScript.</p>
+          <div class="chips">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Responsive</span>
+          </div>
+          <a class="link" href="https://github.com/RivinaKa/restaurant-website-.git" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </div>
+
+        <div class="mini proj">
+          <i class="fa-solid fa-database"></i>
+          <h3>DOMS System</h3>
+          <p>Team contribution to a web-based system project.</p>
+          <div class="chips">
+            <span class="chip">Collaboration</span><span class="chip">Front-end</span><span class="chip">Git</span>
+          </div>
+          <a class="link" href="https://github.com/Adithyax581/DOMS.git" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </div>
+
+        <div class="mini proj">
+          <i class="fa-solid fa-ticket"></i>
+          <h3>Movie Ticket Booking</h3>
+          <p>Online booking workflow with a user-focused interface.</p>
+          <div class="chips">
+            <span class="chip">Web App</span><span class="chip">UI/UX</span><span class="chip">GitHub</span>
+          </div>
+          <a class="link" href="https://github.com/DNWijewardana/Movie-Ticket-Booking.git" target="_blank" rel="noreferrer">View on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="section-title">
+        <h2>Experience</h2>
+        <span>what I’ve done</span>
+      </div>
+
+      <div class="timeline">
+        <div class="titem">
+          <div class="ticon"><i class="fa-solid fa-store"></i></div>
+          <div class="tcontent">
+            <h4>Shop Assistant — Trust Meter Shop</h4>
+            <p>Mar 2023 – Aug 2023 • Customer handling, sales support, stock records, daily transactions.</p>
+          </div>
+        </div>
+
+        <div class="titem">
+          <div class="ticon"><i class="fa-solid fa-briefcase"></i></div>
+          <div class="tcontent">
+            <h4>Founder — RD Creations</h4>
+            <p>Graphic Design • Web Development • Digital Marketing • Client communication and project delivery.</p>
+          </div>
+        </div>
+
+        <div class="titem">
+          <div class="ticon"><i class="fa-solid fa-medal"></i></div>
+          <div class="tcontent">
+            <h4>Leadership</h4>
+            <p>Cadet Corps (CPL, 2017–2018) • School Prefect (2018) • Daham Pasal Prefect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <span>let’s connect</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center;">
+          <a class="btn" href="mailto:rivinaka.dulneth222@gmail.com"><i class="fa-solid fa-envelope"></i> rivinaka.dulneth222@gmail.com</a>
+          <a class="btn" href="tel:+94703928783"><i class="fa-solid fa-phone"></i> +94 70 392 8783</a>
+          <a class="btn" href="https://www.linkedin.com/in/rivinaka-dulneth-73a868258/" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/RivinaKa" target="_blank" rel="noreferrer">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+
+        <p style="margin:14px 0 0; color:var(--muted);">
+          Based in Piliyandala, Colombo • Open to <strong style="color:var(--glow)">Cybersecurity Internship</strong> opportunities
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Rivinaka Dulneth</div>
+         </footer>
+  </div>
+
+  <script>
+    // Year
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Typing effect
+    const typingText = "Ethical Hacking • Vulnerability Assessment • Secure Development";
+    let ti = 0;
+    function type(){
+      const el = document.getElementById("typing");
+      if(!el) return;
+      el.textContent = typingText.slice(0, ti++);
+      if(ti <= typingText.length) setTimeout(type, 45);
+    }
+    type();
+
+    // Reveal on scroll
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+      });
+    }, {threshold: .12});
+    document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+
+    // Matrix rain (lightweight)
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    function resize(){
+      canvas.width = window.innerWidth * devicePixelRatio;
+      canvas.height = window.innerHeight * devicePixelRatio;
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ#$%&*";
+    const fontSize = 16;
+    let columns = Math.floor(window.innerWidth / fontSize);
+    let drops = Array(columns).fill(1);
+
+    function tick(){
+      // black w/ low alpha for trail
+      ctx.fillStyle = "rgba(7,7,7,0.08)";
+      ctx.fillRect(0,0,window.innerWidth,window.innerHeight);
+
+      ctx.font = fontSize + "px ui-monospace, monospace";
+      ctx.fillStyle = "rgba(0,255,204,0.65)";
+
+      for(let i=0;i<drops.length;i++){
+        const text = letters[Math.floor(Math.random()*letters.length)];
+        const x = i * fontSize;
+        const y = drops[i] * fontSize;
+
+        ctx.fillText(text, x, y);
+
+        if(y > window.innerHeight && Math.random() > 0.975){
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // Update columns on resize (debounced)
+    let rTO;
+    window.addEventListener("resize", ()=>{
+      clearTimeout(rTO);
+      rTO = setTimeout(()=>{
+        columns = Math.floor(window.innerWidth / fontSize);
+        drops = Array(columns).fill(1);
+      }, 200);
+    });
+
+    tick();
+  </script>
+</body>
+</html>
